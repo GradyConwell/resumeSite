@@ -47,7 +47,7 @@ A typical project might involve turning a very rough concept in to a functioning
 
 Ambiguity is a non-negotiable element of my job, and I've really focused on improving my ability to make informed guesses about what might be, rather than idling and waiting for clarification. I have an oppurtunity to both continue developing my strongest fundamentals—be it drafting or handling large digital assemblies—and also to experiment with processes that I have little to no exposure to.
 
-Here's a snapshot of what I've had the oppurtunity to during my time at Copper:
+Here's a snapshot of what I've had the oppurtunity to do during my time at Copper:
 - Design my first injection molded part.
 - Create tools for a real production line.
 - Own the mechanical design of a PoC battery integrated appliance.
