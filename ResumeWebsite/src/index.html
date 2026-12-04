@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grady Conwell - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/styles.css">
-    
+
     <!-- Favicon -->
     <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
 
@@ -16,11 +19,12 @@
             if (sessionStorage.getItem('tour_active') === '1') {
                 document.documentElement.classList.add('in-tour');
             }
-        } catch (e) {}
+        } catch (e) { }
     </script>
-    
+
     {% include "analytics.html" %}
 </head>
+
 <body>
     {% include "navbar.html" %}
 
@@ -36,13 +40,13 @@
         const header = document.getElementById('main-header');
         const bgImage = new Image();
         bgImage.src = '/assets/images/16:9_Sunset_Silhouette.jpeg';
-        
-        bgImage.onload = function() {
+
+        bgImage.onload = function () {
             header.classList.add('loaded');
         };
-        
+
         // Fallback: trigger animation after 3 seconds if image doesn't load
-        setTimeout(function() {
+        setTimeout(function () {
             if (!header.classList.contains('loaded')) {
                 header.classList.add('loaded');
             }
@@ -59,7 +63,7 @@
             document.getElementById('title-heading').style.fontVariationSettings = `'SOFT' ${softness}, 'WONK' ${wonk}`;
         </script>
         <!-- Tagline chosen from a list of options randomly.-->
-         <!--"Look ma! He's got a website.",
+        <!--"Look ma! He's got a website.",
                 "Mechanical and Mechatronic Engineering Student",
                 "Pretend Machinist",
                 "The pigeons on the street are free. You can just grab em.",
@@ -77,17 +81,15 @@
             const taglines = [
                 { text: "Generally amicable.", weight: 1 },
                 { text: "I will answer calls from unknown numbers.", weight: 1 },
-                { text: "Cultivating serendipity, one mistake at a time.", weight: 1 },
                 { text: "Now pondering the concept of graduate school.", weight: 1 },
                 { text: "Excitement not guaranteed.", weight: 1 },
                 { text: "Oops, all blue.", weight: 1 },
-                { text: "Embracing the liminality of it all since 2006.", weight: 1 }
             ];
 
             function getWeightedRandom(items) {
                 const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
                 let random = Math.random() * totalWeight;
-                
+
                 for (const item of items) {
                     if (random < item.weight) return item.text;
                     random -= item.weight;
@@ -109,27 +111,28 @@
     <!-- Projects Section-->
     <section id="projects" class="content-container">
         {% for category in categories %}
-            <div class="category-section">
-                <h2 class="category-title">{{ category.name }}</h2>
-                <div class="projects-grid">
-                    {% for project in collections.projects %}
-                        {% if project.data.category == category.id %}
-                            <a class="project-card {% if project.data.isPriority %}project-card--priority{% endif %}" href="{{ project.url }}">
-                                <div class="project-image">
-                                    <img src="{{ project.data.image }}" alt="{{ project.data.title }}" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    {% if project.data.projectDate %}
-                                        <span class="project-card-date">{{ project.data.projectDate }}</span>
-                                    {% endif %}
-                                    <h3>{{ project.data.title }}</h3>
-                                    <p>{{ project.data.description }}</p>
-                                </div>
-                            </a>
+        <div class="category-section">
+            <h2 class="category-title">{{ category.name }}</h2>
+            <div class="projects-grid">
+                {% for project in collections.projects %}
+                {% if project.data.category == category.id %}
+                <a class="project-card {% if project.data.isPriority %}project-card--priority{% endif %}"
+                    href="{{ project.url }}">
+                    <div class="project-image">
+                        <img src="{{ project.data.image }}" alt="{{ project.data.title }}" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        {% if project.data.projectDate %}
+                        <span class="project-card-date">{{ project.data.projectDate }}</span>
                         {% endif %}
-                    {% endfor %}
-                </div>
+                        <h3>{{ project.data.title }}</h3>
+                        <p>{{ project.data.description }}</p>
+                    </div>
+                </a>
+                {% endif %}
+                {% endfor %}
             </div>
+        </div>
         {% endfor %}
     </section>
 
@@ -142,25 +145,26 @@
         <div class="photos-preview-grid" id="photos-preview-grid">
         </div>
         <script>
-            (function() {
-                const allPhotos = {{ sidebarPhotos | json }};
-                if (!allPhotos || allPhotos.length === 0) return;
-                // Shuffle array
-                for (let i = allPhotos.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [allPhotos[i], allPhotos[j]] = [allPhotos[j], allPhotos[i]];
-                }
-                // Pick 6 and render
-                const grid = document.getElementById('photos-preview-grid');
-                allPhotos.slice(0, 6).forEach(photo => {
-                    const img = document.createElement('img');
-                    img.src = photo.src;
-                    img.alt = photo.category + ' photo';
-                    img.className = 'preview-photo';
-                    img.loading = 'lazy';
-                    grid.appendChild(img);
-                });
-            })();
+            (function () {
+                const allPhotos = {{ sidebarPhotos | json
+            }};
+            if (!allPhotos || allPhotos.length === 0) return;
+            // Shuffle array
+            for (let i = allPhotos.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allPhotos[i], allPhotos[j]] = [allPhotos[j], allPhotos[i]];
+            }
+            // Pick 6 and render
+            const grid = document.getElementById('photos-preview-grid');
+            allPhotos.slice(0, 6).forEach(photo => {
+                const img = document.createElement('img');
+                img.src = photo.src;
+                img.alt = photo.category + ' photo';
+                img.className = 'preview-photo';
+                img.loading = 'lazy';
+                grid.appendChild(img);
+            });
+            }) ();
         </script>
     </section>
 
@@ -171,5 +175,5 @@
 
     {% include "footer.html" %}
 </body>
-</html>
 
+</html>
