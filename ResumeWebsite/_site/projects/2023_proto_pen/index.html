@@ -45,7 +45,7 @@
         <div class="navbar-left">
             <div class="navbar-logo">
                 <a href="/#">
-                    <img src="/assets/icons/goopedLogo.svg" alt="Logo" class="logo-svg" />
+                    <img src="/assets/icons/goopedLogo.svg" alt="Grady Conwell" class="logo-svg" width="36" height="34" />
                 </a>
             </div>
             <ul class="navbar-links">
@@ -81,13 +81,19 @@
 <!-- Guided Tour Persistent Ribbon (Shown when visiting via /guided-tour/) -->
 <aside id="tour-ribbon" class="tour-ribbon" style="display: none;" aria-label="Guided Tour Navigation">
     <div class="tour-ribbon-inner">
-        <a href="/guided-tour/" class="tour-ribbon-back">← Back to Guided Tour</a>
-        <span class="tour-ribbon-divider">·</span>
-        <span id="tour-ribbon-label" class="tour-ribbon-label">Curated Tour</span>
+        <a href="/guided-tour/" class="tour-ribbon-btn tour-ribbon-back" title="Back to Tour" aria-label="Back to Tour">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
         <div class="tour-ribbon-actions">
-            <a href="#" id="tour-ribbon-prev" class="tour-ribbon-nav-btn" style="display: none;">← Prev</a>
-            <a href="#" id="tour-ribbon-next" class="tour-ribbon-nav-btn tour-ribbon-next" style="display: none;">Next →</a>
-            <button type="button" id="tour-ribbon-dismiss" class="tour-ribbon-dismiss" title="Exit Guided Tour" aria-label="Exit Guided Tour">✕</button>
+            <a href="#" id="tour-ribbon-prev" class="tour-ribbon-btn" style="display: none;" title="Previous stop" aria-label="Previous stop">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" id="tour-ribbon-next" class="tour-ribbon-btn" style="display: none;" title="Next stop" aria-label="Next stop">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button type="button" id="tour-ribbon-dismiss" class="tour-ribbon-btn" title="Exit Guided Tour" aria-label="Exit Guided Tour">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
         </div>
     </div>
 </aside>
@@ -138,13 +144,21 @@
 
     ribbon.style.display = 'block';
 
+    // Sit flush under the navbar, whatever height it renders at
+    const navbar = document.querySelector('.navbar');
+    const pinRibbon = () => { if (navbar) ribbon.style.top = navbar.getBoundingClientRect().height + 'px'; };
+    pinRibbon();
+    window.addEventListener('resize', pinRibbon);
+
+    // Follows the order of the Tour page
     const tourStops = [
-        { url: '/projects/lathe/', title: 'Turning Center for Ants.' },
+        { url: '/projects/slac/', title: 'Microjet Research' },
         { url: '/projects/copper/', title: 'Hardware Engineering at Copper' },
         { url: '/projects/pencils/', title: 'Pencil Replacement Parts' },
+        { url: '/projects/lathe/', title: 'Turning Center for Ants.' },
         { url: '/projects/router/', title: 'Benchtop CNC Router' },
-        { url: '/projects/fp2/', title: 'FP2' },
         { url: '/projects/printer/', title: 'Three-D-Printer' },
+        { url: '/projects/fp2/', title: 'FP2' },
         { url: '/projects/anklebiter/', title: 'AnkleBiter (2023)' },
         { url: '/projects/bikecomputer/', title: 'GPS Bike Computer' }
     ];
@@ -158,33 +172,31 @@
         }
     }
 
-    const label = document.getElementById('tour-ribbon-label');
     const prevBtn = document.getElementById('tour-ribbon-prev');
     const nextBtn = document.getElementById('tour-ribbon-next');
     const dismissBtn = document.getElementById('tour-ribbon-dismiss');
+    const setNext = (url, title) => {
+        if (!nextBtn) return;
+        nextBtn.href = url;
+        nextBtn.title = title;
+        nextBtn.setAttribute('aria-label', title);
+        nextBtn.style.display = 'inline-flex';
+    };
 
     if (stopIndex !== -1) {
-        if (label) label.textContent = 'Stop ' + (stopIndex + 1) + ' of ' + tourStops.length + ': ' + tourStops[stopIndex].title;
         if (stopIndex > 0 && prevBtn) {
             prevBtn.href = tourStops[stopIndex - 1].url;
-            prevBtn.style.display = 'inline-block';
+            prevBtn.title = 'Previous: ' + tourStops[stopIndex - 1].title;
+            prevBtn.setAttribute('aria-label', prevBtn.title);
+            prevBtn.style.display = 'inline-flex';
         }
-        if (stopIndex < tourStops.length - 1 && nextBtn) {
-            nextBtn.href = tourStops[stopIndex + 1].url;
-            nextBtn.textContent = 'Next Stop →';
-            nextBtn.style.display = 'inline-block';
-        } else if (nextBtn) {
-            nextBtn.href = '/guided-tour/';
-            nextBtn.textContent = 'Tour Directory →';
-            nextBtn.style.display = 'inline-block';
+        if (stopIndex < tourStops.length - 1) {
+            setNext(tourStops[stopIndex + 1].url, 'Next: ' + tourStops[stopIndex + 1].title);
+        } else {
+            setNext('/guided-tour/', 'Back to Tour');
         }
     } else {
-        if (label) label.textContent = 'Guided Tour Active';
-        if (nextBtn) {
-            nextBtn.href = tourStops[0].url;
-            nextBtn.textContent = 'Resume Tour →';
-            nextBtn.style.display = 'inline-block';
-        }
+        setNext(tourStops[0].url, 'Resume tour');
     }
 
     if (dismissBtn) {
@@ -218,9 +230,9 @@
         </nav>
     </main>
 
-    <footer
-    style="text-align: center; background-color: #3E6E8C; background-image: url('/assets/misc/subtleGlitter.svg'); color: white; padding: 12px 10px;">
+    <footer>
     <p style="margin: 0 0 4px 0;">© 2026 Grady Conwell</p>
 </footer>
+
 </body>
 </html>

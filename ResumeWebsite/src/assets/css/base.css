@@ -60,9 +60,8 @@ html {
 footer {
     margin-top: auto;
     text-align: center;
-    background-color: #3E6E8C;
-    background-image: url('/assets/misc/subtleGlitter.svg');
-    color: white;
+    background-color: var(--color-base);
+    color: var(--color-ink-muted);
     padding: 12px 10px;
 }
 
@@ -88,16 +87,15 @@ footer {
     padding: var(--card-padding-vertical-desktop) var(--card-padding-horizontal-desktop);
     background-color: var(--color-primary);
     color: var(--color-text);
-    box-shadow: 0 6px 20px rgba(50, 52, 56, 0.1);
+    box-shadow: var(--shadow-card);
     border-radius: 3px;
-    border: 1px solid var(--color-border);
     text-align: left;
     z-index: 10;
     transform: translateZ(0);
 }
 
 .overlapping-title-card h1 {
-    color: var(--color-ink-warm);
+    color: var(--color-ink);
     font-family: var(--font-serif);
     font-weight: 600;
     font-size: 2.35em;
@@ -170,8 +168,8 @@ footer {
     width: 100%;
     margin: 24px auto;
     padding: 3rem 1.5rem;
-    background-color: #E6E2D8;
-    border: 2px dashed #C8C2B4;
+    background-color: var(--color-ink-wash);
+    border: 2px dashed var(--color-line);
     border-radius: 3px;
     text-align: center;
     box-sizing: border-box;
@@ -181,7 +179,7 @@ footer {
     margin: 0;
     font-family: var(--font-mono);
     font-size: 0.9rem;
-    color: #6C665C;
+    color: var(--color-ink-muted);
     font-weight: 500;
 }
 
@@ -206,15 +204,16 @@ footer {
     display: inline-flex;
     align-items: center;
     font-weight: 500;
-    color: var(--color-accent-teal);
-    text-decoration: none;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-barberry);
+    text-underline-offset: 3px;
     font-size: 0.95rem;
     transition: color 0.15s ease;
 }
 
 .project-nav-back:hover {
-    color: var(--color-hover);
-    text-decoration: underline;
+    color: var(--color-barberry);
 }
 
 /* Guided Tour Styles */
@@ -226,26 +225,16 @@ footer {
 }
 
 .tour-header {
-    margin-bottom: 2rem;
-    border-bottom: 1px solid var(--color-border);
-    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
 }
 
 .tour-title {
     font-family: var(--font-serif);
     font-size: 2.5rem;
     font-weight: 600;
-    color: var(--color-ink-warm);
-    margin: 0 0 0.75rem 0;
-    letter-spacing: -0.02em;
-}
-
-.tour-intro {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: var(--color-text);
+    color: var(--color-ink);
     margin: 0;
-    max-width: 760px;
+    letter-spacing: -0.02em;
 }
 
 .tour-section {
@@ -256,67 +245,81 @@ footer {
 .directory-accordions {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.5rem;
 }
 
+/* Groups are plain sections - no card, no border, no fill */
 .directory-group {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-radius: 3px;
-    overflow: hidden;
-    transition: border-color 0.2s ease;
-}
-
-.directory-group[open] {
-    border-color: rgba(0, 97, 117, 0.4);
+    margin: 0;
 }
 
 .directory-group-summary {
-    padding: 1rem 1.25rem;
-    font-family: var(--font-serif);
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--color-ink-warm);
-    cursor: pointer;
+    list-style: none;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background: var(--color-surface);
+    gap: 0.6rem;
+    margin: 0 -1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
     user-select: none;
+    transition: background 0.15s ease;
 }
 
-.group-count {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: 0.95rem;
-    color: var(--color-text-light);
+.directory-group-summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Chevron shows the group is collapsible */
+.directory-group-summary::after {
+    content: '';
+    width: 0.45em;
+    height: 0.45em;
+    border-right: 2px solid var(--color-ink-muted);
+    border-bottom: 2px solid var(--color-ink-muted);
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease;
+}
+
+.directory-group[open] > .directory-group-summary::after {
+    transform: translateY(-0.15em) rotate(45deg);
+}
+
+.directory-group-summary:hover {
+    background: var(--color-ink-wash);
 }
 
 .directory-list {
     display: flex;
     flex-direction: column;
-    border-top: 1px solid var(--color-border);
+    gap: 0.25rem;
+    margin-top: 0.25rem;
 }
 
+/* Rows read as plain text until hovered, then shade in like a button */
 .directory-item {
-    padding: 1rem 1.25rem;
+    margin: 0 -1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 3px;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 1.5rem;
     text-decoration: none !important;
     color: var(--color-text);
-    border-bottom: 1px solid rgba(50, 52, 56, 0.06);
     transition: background 0.15s ease;
 }
 
-.directory-item:last-child {
-    border-bottom: none;
+.directory-item:hover {
+    background: var(--color-ink-wash);
 }
 
-.directory-item:hover {
-    background: rgba(0, 97, 117, 0.04);
+.directory-item:hover .item-title {
+    color: var(--color-barberry);
 }
 
 .item-main {
@@ -328,8 +331,9 @@ footer {
 .item-title {
     font-weight: 600;
     font-size: 1.05rem;
-    color: var(--color-accent-teal);
+    color: var(--color-ink);
     text-decoration: none !important;
+    transition: color 0.15s ease;
 }
 
 .item-pitch {
@@ -349,24 +353,10 @@ footer {
     text-decoration: none !important;
 }
 
-.tour-contact-box {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-radius: 3px;
-    padding: 2rem;
-    text-align: center;
-}
-
-.tour-contact-box h2 {
-    font-family: var(--font-serif);
-    font-size: 1.75rem;
-    color: var(--color-ink-warm);
-    margin: 0 0 0.5rem 0;
-}
-
-.tour-contact-box p {
-    color: var(--color-text-light);
-    margin: 0 0 1.5rem 0;
+.tour-contact {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.5rem;
 }
 
 @media (max-width: 850px) {

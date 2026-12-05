@@ -3,7 +3,7 @@
     margin-top: 1.5rem;
     margin-bottom: 1rem;
     font-size: 2rem;
-    color: var(--color-accent);
+    color: var(--color-ink);
 }
 
 .projects-grid {
@@ -18,9 +18,8 @@
 }
 
 .project-card {
-    background: var(--color-base);
+    background: transparent;
     border-radius: 3px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     
     /* Ensure flex column behavior */
     display: flex;
@@ -29,7 +28,7 @@
     overflow: hidden;
     text-decoration: none;
     color: var(--color-text-light);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.15s ease;
     font-size: 12pt;
     
     width: 100%; 
@@ -46,8 +45,11 @@
 }
 
 .project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+    background: var(--color-ink-wash);
+}
+
+.project-card:hover .project-content h3 {
+    color: var(--color-barberry);
 }
 
 .project-image {
@@ -77,15 +79,16 @@
 }
 
 .project-content {
-    padding: 1rem;
+    padding: 0.85rem 0.75rem 1rem;
     flex-grow: 1; /* Allow content area to expand to fill remaining space */
     display: flex;
     flex-direction: column;
 }
 
 .project-card .project-content h3 {
-    color: var(--color-accent);
+    color: var(--color-ink);
     margin: 0 0 0.5rem 0;
+    transition: color 0.15s ease;
 }
 
 .project-content p {

@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grady Conwell - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/styles.css">
-    
+
     <!-- Favicon -->
     <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
 
@@ -16,9 +19,9 @@
             if (sessionStorage.getItem('tour_active') === '1') {
                 document.documentElement.classList.add('in-tour');
             }
-        } catch (e) {}
+        } catch (e) { }
     </script>
-    
+
         <!-- Google tag (gtag.js) - skipped on local/dev hosts so testing doesn't pollute analytics -->
     <script>
       (function () {
@@ -38,6 +41,7 @@
     </script>
 
 </head>
+
 <body>
     <nav class="navbar">
     <div class="navbar-container">
@@ -45,7 +49,7 @@
         <div class="navbar-left">
             <div class="navbar-logo">
                 <a href="/#">
-                    <img src="/assets/icons/goopedLogo.svg" alt="Logo" class="logo-svg" />
+                    <img src="/assets/icons/goopedLogo.svg" alt="Grady Conwell" class="logo-svg" width="36" height="34" />
                 </a>
             </div>
             <ul class="navbar-links">
@@ -81,13 +85,19 @@
 <!-- Guided Tour Persistent Ribbon (Shown when visiting via /guided-tour/) -->
 <aside id="tour-ribbon" class="tour-ribbon" style="display: none;" aria-label="Guided Tour Navigation">
     <div class="tour-ribbon-inner">
-        <a href="/guided-tour/" class="tour-ribbon-back">← Back to Guided Tour</a>
-        <span class="tour-ribbon-divider">·</span>
-        <span id="tour-ribbon-label" class="tour-ribbon-label">Curated Tour</span>
+        <a href="/guided-tour/" class="tour-ribbon-btn tour-ribbon-back" title="Back to Tour" aria-label="Back to Tour">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
         <div class="tour-ribbon-actions">
-            <a href="#" id="tour-ribbon-prev" class="tour-ribbon-nav-btn" style="display: none;">← Prev</a>
-            <a href="#" id="tour-ribbon-next" class="tour-ribbon-nav-btn tour-ribbon-next" style="display: none;">Next →</a>
-            <button type="button" id="tour-ribbon-dismiss" class="tour-ribbon-dismiss" title="Exit Guided Tour" aria-label="Exit Guided Tour">✕</button>
+            <a href="#" id="tour-ribbon-prev" class="tour-ribbon-btn" style="display: none;" title="Previous stop" aria-label="Previous stop">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" id="tour-ribbon-next" class="tour-ribbon-btn" style="display: none;" title="Next stop" aria-label="Next stop">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button type="button" id="tour-ribbon-dismiss" class="tour-ribbon-btn" title="Exit Guided Tour" aria-label="Exit Guided Tour">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
         </div>
     </div>
 </aside>
@@ -138,13 +148,21 @@
 
     ribbon.style.display = 'block';
 
+    // Sit flush under the navbar, whatever height it renders at
+    const navbar = document.querySelector('.navbar');
+    const pinRibbon = () => { if (navbar) ribbon.style.top = navbar.getBoundingClientRect().height + 'px'; };
+    pinRibbon();
+    window.addEventListener('resize', pinRibbon);
+
+    // Follows the order of the Tour page
     const tourStops = [
-        { url: '/projects/lathe/', title: 'Turning Center for Ants.' },
+        { url: '/projects/slac/', title: 'Microjet Research' },
         { url: '/projects/copper/', title: 'Hardware Engineering at Copper' },
         { url: '/projects/pencils/', title: 'Pencil Replacement Parts' },
+        { url: '/projects/lathe/', title: 'Turning Center for Ants.' },
         { url: '/projects/router/', title: 'Benchtop CNC Router' },
-        { url: '/projects/fp2/', title: 'FP2' },
         { url: '/projects/printer/', title: 'Three-D-Printer' },
+        { url: '/projects/fp2/', title: 'FP2' },
         { url: '/projects/anklebiter/', title: 'AnkleBiter (2023)' },
         { url: '/projects/bikecomputer/', title: 'GPS Bike Computer' }
     ];
@@ -158,33 +176,31 @@
         }
     }
 
-    const label = document.getElementById('tour-ribbon-label');
     const prevBtn = document.getElementById('tour-ribbon-prev');
     const nextBtn = document.getElementById('tour-ribbon-next');
     const dismissBtn = document.getElementById('tour-ribbon-dismiss');
+    const setNext = (url, title) => {
+        if (!nextBtn) return;
+        nextBtn.href = url;
+        nextBtn.title = title;
+        nextBtn.setAttribute('aria-label', title);
+        nextBtn.style.display = 'inline-flex';
+    };
 
     if (stopIndex !== -1) {
-        if (label) label.textContent = 'Stop ' + (stopIndex + 1) + ' of ' + tourStops.length + ': ' + tourStops[stopIndex].title;
         if (stopIndex > 0 && prevBtn) {
             prevBtn.href = tourStops[stopIndex - 1].url;
-            prevBtn.style.display = 'inline-block';
+            prevBtn.title = 'Previous: ' + tourStops[stopIndex - 1].title;
+            prevBtn.setAttribute('aria-label', prevBtn.title);
+            prevBtn.style.display = 'inline-flex';
         }
-        if (stopIndex < tourStops.length - 1 && nextBtn) {
-            nextBtn.href = tourStops[stopIndex + 1].url;
-            nextBtn.textContent = 'Next Stop →';
-            nextBtn.style.display = 'inline-block';
-        } else if (nextBtn) {
-            nextBtn.href = '/guided-tour/';
-            nextBtn.textContent = 'Tour Directory →';
-            nextBtn.style.display = 'inline-block';
+        if (stopIndex < tourStops.length - 1) {
+            setNext(tourStops[stopIndex + 1].url, 'Next: ' + tourStops[stopIndex + 1].title);
+        } else {
+            setNext('/guided-tour/', 'Back to Tour');
         }
     } else {
-        if (label) label.textContent = 'Guided Tour Active';
-        if (nextBtn) {
-            nextBtn.href = tourStops[0].url;
-            nextBtn.textContent = 'Resume Tour →';
-            nextBtn.style.display = 'inline-block';
-        }
+        setNext(tourStops[0].url, 'Resume tour');
     }
 
     if (dismissBtn) {
@@ -210,13 +226,13 @@
         const header = document.getElementById('main-header');
         const bgImage = new Image();
         bgImage.src = '/assets/images/16:9_Sunset_Silhouette.jpeg';
-        
-        bgImage.onload = function() {
+
+        bgImage.onload = function () {
             header.classList.add('loaded');
         };
-        
+
         // Fallback: trigger animation after 3 seconds if image doesn't load
-        setTimeout(function() {
+        setTimeout(function () {
             if (!header.classList.contains('loaded')) {
                 header.classList.add('loaded');
             }
@@ -233,7 +249,7 @@
             document.getElementById('title-heading').style.fontVariationSettings = `'SOFT' ${softness}, 'WONK' ${wonk}`;
         </script>
         <!-- Tagline chosen from a list of options randomly.-->
-         <!--"Look ma! He's got a website.",
+        <!--"Look ma! He's got a website.",
                 "Mechanical and Mechatronic Engineering Student",
                 "Pretend Machinist",
                 "The pigeons on the street are free. You can just grab em.",
@@ -251,17 +267,15 @@
             const taglines = [
                 { text: "Generally amicable.", weight: 1 },
                 { text: "I will answer calls from unknown numbers.", weight: 1 },
-                { text: "Cultivating serendipity, one mistake at a time.", weight: 1 },
                 { text: "Now pondering the concept of graduate school.", weight: 1 },
                 { text: "Excitement not guaranteed.", weight: 1 },
                 { text: "Oops, all blue.", weight: 1 },
-                { text: "Embracing the liminality of it all since 2006.", weight: 1 }
             ];
 
             function getWeightedRandom(items) {
                 const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
                 let random = Math.random() * totalWeight;
-                
+
                 for (const item of items) {
                     if (random < item.weight) return item.text;
                     random -= item.weight;
@@ -287,362 +301,376 @@
     <!-- Projects Section-->
     <section id="projects" class="content-container">
         
-            <div class="category-section">
-                <h2 class="category-title">Products</h2>
-                <div class="projects-grid">
-                    
+        <div class="category-section">
+            <h2 class="category-title">Products</h2>
+            <div class="projects-grid">
+                
+                
+                <a class="project-card project-card--priority"
+                    href="/projects/copper/">
+                    <div class="project-image">
+                        <img src="/assets/images/Internship/allthewood.jpg" alt="Copper Internship" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                            <a class="project-card project-card--priority" href="/projects/copper/">
-                                <div class="project-image">
-                                    <img src="/assets/images/Internship/allthewood.jpg" alt="Copper Internship" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2025-2026</span>
-                                    
-                                    <h3>Copper Internship</h3>
-                                    <p>The internship that keeps on giving.</p>
-                                </div>
-                            </a>
+                        <span class="project-card-date">2025-2026</span>
                         
-                    
+                        <h3>Copper Internship</h3>
+                        <p>The internship that keeps on giving.</p>
+                    </div>
+                </a>
+                
+                
+                
+                <a class="project-card project-card--priority"
+                    href="/projects/pencils/">
+                    <div class="project-image">
+                        <img src="/assets/images/Pencils/pencil_aluv3.jpeg" alt="Pencil Replacement Parts" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                            <a class="project-card project-card--priority" href="/projects/pencils/">
-                                <div class="project-image">
-                                    <img src="/assets/images/Pencils/pencil_aluv3.jpeg" alt="Pencil Replacement Parts" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2023–Present</span>
-                                    
-                                    <h3>Pencil Replacement Parts</h3>
-                                    <p>100% positive customer feedback with over 900 precision replacement parts sold.</p>
-                                </div>
-                            </a>
+                        <span class="project-card-date">2023–Present</span>
                         
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                </div>
+                        <h3>Pencil Replacement Parts</h3>
+                        <p>100% positive customer feedback with over 900 precision replacement parts sold.</p>
+                    </div>
+                </a>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
             </div>
+        </div>
         
-            <div class="category-section">
-                <h2 class="category-title">Research</h2>
-                <div class="projects-grid">
-                    
+        <div class="category-section">
+            <h2 class="category-title">Research</h2>
+            <div class="projects-grid">
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="project-card "
+                    href="/projects/slac/">
+                    <div class="project-image">
+                        <img src="/assets/images/microjet/sebulbaFast.png" alt="Microjet Research" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                    
+                        <span class="project-card-date">2026</span>
                         
-                    
-                        
-                    
-                        
-                    
-                        
-                            <a class="project-card " href="/projects/slac/">
-                                <div class="project-image">
-                                    <img src="/assets/images/microjet/sebulbaFast.png" alt="Microjet Research" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2026</span>
-                                    
-                                    <h3>Microjet Research</h3>
-                                    <p>Tangent to CSUC Capstone Project</p>
-                                </div>
-                            </a>
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                </div>
+                        <h3>Microjet Research</h3>
+                        <p>Tangent to CSUC Capstone Project</p>
+                    </div>
+                </a>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
             </div>
+        </div>
         
-            <div class="category-section">
-                <h2 class="category-title">Machines</h2>
-                <div class="projects-grid">
-                    
+        <div class="category-section">
+            <h2 class="category-title">Machines</h2>
+            <div class="projects-grid">
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="project-card "
+                    href="/projects/lathe/">
+                    <div class="project-image">
+                        <img src="/assets/images/Lathe/lathe_wip_control_cabinet.png" alt="Turning Center for Ants." loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                    
+                        <span class="project-card-date">2023–Present</span>
                         
-                    
+                        <h3>Turning Center for Ants.</h3>
+                        <p>WIP gang tool lathe designed for small parts</p>
+                    </div>
+                </a>
+                
+                
+                
+                
+                
+                <a class="project-card project-card--priority"
+                    href="/projects/printer/">
+                    <div class="project-image">
+                        <img src="/assets/images/3dprinter/printer_toolhead.jpeg" alt="Three-D-Printer" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                    
+                        <span class="project-card-date">2020–2021</span>
                         
-                            <a class="project-card " href="/projects/lathe/">
-                                <div class="project-image">
-                                    <img src="/assets/images/Lathe/lathe_wip_control_cabinet.png" alt="Turning Center for Ants." loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2023–Present</span>
-                                    
-                                    <h3>Turning Center for Ants.</h3>
-                                    <p>WIP gang tool lathe designed for small parts</p>
-                                </div>
-                            </a>
+                        <h3>Three-D-Printer</h3>
+                        <p>A one-of-one custom FDM 3d printer (2021)</p>
+                    </div>
+                </a>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="project-card "
+                    href="/projects/router/">
+                    <div class="project-image">
+                        <img src="/assets/images/Router/router_lathe_part_machining.png" alt="Benchtop CNC Router" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                    
+                        <span class="project-card-date">2021–2022</span>
                         
-                    
-                        
-                            <a class="project-card project-card--priority" href="/projects/printer/">
-                                <div class="project-image">
-                                    <img src="/assets/images/3dprinter/printer_toolhead.jpeg" alt="Three-D-Printer" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2020–2021</span>
-                                    
-                                    <h3>Three-D-Printer</h3>
-                                    <p>A one-of-one custom FDM 3d printer (2021)</p>
-                                </div>
-                            </a>
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                            <a class="project-card " href="/projects/router/">
-                                <div class="project-image">
-                                    <img src="/assets/images/Router/router_lathe_part_machining.png" alt="Benchtop CNC Router" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2021–2022</span>
-                                    
-                                    <h3>Benchtop CNC Router</h3>
-                                    <p>Simple and inexpensive CNC machine for routing aluminum plate</p>
-                                </div>
-                            </a>
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                </div>
+                        <h3>Benchtop CNC Router</h3>
+                        <p>Simple and inexpensive CNC machine for routing aluminum plate</p>
+                    </div>
+                </a>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
             </div>
+        </div>
         
-            <div class="category-section">
-                <h2 class="category-title">Stationery</h2>
-                <div class="projects-grid">
-                    
+        <div class="category-section">
+            <h2 class="category-title">Stationery</h2>
+            <div class="projects-grid">
+                
+                
+                
+                
+                
+                
+                <a class="project-card "
+                    href="/projects/fp2/">
+                    <div class="project-image">
+                        <img src="/assets/images/fp2/compositedFPthumb.png" alt="FP2" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                    
+                        <span class="project-card-date">2026</span>
                         
-                    
+                        <h3>FP2</h3>
+                        <p>I made a fountain pen.</p>
+                    </div>
+                </a>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="project-card "
+                    href="/projects/graphpen/">
+                    <div class="project-image">
+                        <img src="/assets/images/Aug2025Pen/WarmAug25.png" alt="Graphgear Derived Pen" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                            <a class="project-card " href="/projects/fp2/">
-                                <div class="project-image">
-                                    <img src="/assets/images/fp2/compositedFPthumb.png" alt="FP2" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2026</span>
-                                    
-                                    <h3>FP2</h3>
-                                    <p>I made a fountain pen.</p>
-                                </div>
-                            </a>
+                        <span class="project-card-date">2025</span>
                         
-                    
+                        <h3>Graphgear Derived Pen</h3>
+                        <p>One-off prototype pen built around my production Graphgear 1000 bodies.</p>
+                    </div>
+                </a>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="project-card "
+                    href="/projects/2023_proto_pen/">
+                    <div class="project-image">
+                        <img src="/assets/images/BrassPen/PrototypePen.png" alt="First Pen (2023)" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                    
+                        <span class="project-card-date">2023</span>
                         
-                    
-                        
-                    
-                        
-                            <a class="project-card " href="/projects/graphpen/">
-                                <div class="project-image">
-                                    <img src="/assets/images/Aug2025Pen/WarmAug25.png" alt="Graphgear Derived Pen" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2025</span>
-                                    
-                                    <h3>Graphgear Derived Pen</h3>
-                                    <p>One-off prototype pen built around my production Graphgear 1000 bodies.</p>
-                                </div>
-                            </a>
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                            <a class="project-card " href="/projects/2023_proto_pen/">
-                                <div class="project-image">
-                                    <img src="/assets/images/BrassPen/PrototypePen.png" alt="First Pen (2023)" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2023</span>
-                                    
-                                    <h3>First Pen (2023)</h3>
-                                    <p>A simple gel pen, designed and machined as a gift for a friend.</p>
-                                </div>
-                            </a>
-                        
-                    
-                </div>
+                        <h3>First Pen (2023)</h3>
+                        <p>A simple gel pen, designed and machined as a gift for a friend.</p>
+                    </div>
+                </a>
+                
+                
             </div>
+        </div>
         
-            <div class="category-section">
-                <h2 class="category-title">Mechatronics</h2>
-                <div class="projects-grid">
-                    
+        <div class="category-section">
+            <h2 class="category-title">Mechatronics</h2>
+            <div class="projects-grid">
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="project-card "
+                    href="/projects/anklebiter/">
+                    <div class="project-image">
+                        <img src="/assets/images/AnkleBiter/swerve.jpeg" alt="AnkleBiter" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                    
+                        <span class="project-card-date">2022–2023</span>
                         
-                    
+                        <h3>AnkleBiter</h3>
+                        <p>FIRST Competition Robot</p>
+                    </div>
+                </a>
+                
+                
+                
+                <a class="project-card "
+                    href="/projects/bikecomputer/">
+                    <div class="project-image">
+                        <img src="/assets/images/BikeComputer/bikeComEarlyDemo.jpeg" alt="GPS Bike Computer" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                    
+                        <span class="project-card-date">2025–Present</span>
                         
-                    
+                        <h3>GPS Bike Computer</h3>
+                        <p>I will finish it eventually</p>
+                    </div>
+                </a>
+                
+                
+                
+                
+                
+                <a class="project-card "
+                    href="/projects/meta/">
+                    <div class="project-image">
+                        <img src="/assets/images/Website/website_thumb3.png" alt="Portfolio Website" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                    
+                        <span class="project-card-date">2024–Present</span>
                         
-                    
+                        <h3>Portfolio Website</h3>
+                        <p>Pretty meta right?</p>
+                    </div>
+                </a>
+                
+                
+                
+                <a class="project-card "
+                    href="/projects/calculator/">
+                    <div class="project-image">
+                        <img src="/assets/images/Calculator/myCASdemoShot.png" alt="Unnamed Desktop Calculator" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                    
+                        <span class="project-card-date">2024</span>
                         
-                            <a class="project-card " href="/projects/anklebiter/">
-                                <div class="project-image">
-                                    <img src="/assets/images/AnkleBiter/swerve.jpeg" alt="AnkleBiter" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2022–2023</span>
-                                    
-                                    <h3>AnkleBiter</h3>
-                                    <p>FIRST Competition Robot</p>
-                                </div>
-                            </a>
+                        <h3>Unnamed Desktop Calculator</h3>
+                        <p>Bringing the power of Python to a familiar calculator interface.</p>
+                    </div>
+                </a>
+                
+                
+                
+                <a class="project-card "
+                    href="/projects/jetCar/">
+                    <div class="project-image">
+                        <img src="/assets/images/JetCar/jet-car-thumb.jpeg" alt="Jet Car" loading="lazy">
+                    </div>
+                    <div class="project-content">
                         
-                    
+                        <span class="project-card-date">Spring 2026</span>
                         
-                            <a class="project-card " href="/projects/bikecomputer/">
-                                <div class="project-image">
-                                    <img src="/assets/images/BikeComputer/bikeComEarlyDemo.jpeg" alt="GPS Bike Computer" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2025–Present</span>
-                                    
-                                    <h3>GPS Bike Computer</h3>
-                                    <p>I will finish it eventually</p>
-                                </div>
-                            </a>
-                        
-                    
-                        
-                    
-                        
-                            <a class="project-card " href="/projects/meta/">
-                                <div class="project-image">
-                                    <img src="/assets/images/Website/website_thumb3.png" alt="Portfolio Website" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2024–Present</span>
-                                    
-                                    <h3>Portfolio Website</h3>
-                                    <p>Pretty meta right?</p>
-                                </div>
-                            </a>
-                        
-                    
-                        
-                            <a class="project-card " href="/projects/calculator/">
-                                <div class="project-image">
-                                    <img src="/assets/images/Calculator/myCASdemoShot.png" alt="Unnamed Desktop Calculator" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">2024</span>
-                                    
-                                    <h3>Unnamed Desktop Calculator</h3>
-                                    <p>Bringing the power of Python to a familiar calculator interface.</p>
-                                </div>
-                            </a>
-                        
-                    
-                        
-                            <a class="project-card " href="/projects/jetCar/">
-                                <div class="project-image">
-                                    <img src="/assets/images/JetCar/jet-car-thumb.jpeg" alt="Jet Car" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    
-                                        <span class="project-card-date">Spring 2026</span>
-                                    
-                                    <h3>Jet Car</h3>
-                                    <p>Class Project @ CSUC</p>
-                                </div>
-                            </a>
-                        
-                    
-                        
-                    
-                </div>
+                        <h3>Jet Car</h3>
+                        <p>Class Project @ CSUC</p>
+                    </div>
+                </a>
+                
+                
+                
+                
             </div>
+        </div>
         
     </section>
 
@@ -655,25 +683,25 @@
         <div class="photos-preview-grid" id="photos-preview-grid">
         </div>
         <script>
-            (function() {
+            (function () {
                 const allPhotos = [{"src":"/assets/photos/0000_Dogs/DSC00229.webp","category":"0000_Dogs","mtime":1772178752323},{"src":"/assets/photos/0000_Dogs/DSC00653.webp","category":"0000_Dogs","mtime":1772178752335},{"src":"/assets/photos/0000_Dogs/cat.webp","category":"0000_Dogs","mtime":1792288506776},{"src":"/assets/photos/0000_Dogs/notadog.webp","category":"0000_Dogs","mtime":1772847318661},{"src":"/assets/photos/00_LA_Wide/I_love_LA.webp","category":"00_LA_Wide","mtime":1772178702085},{"src":"/assets/photos/00_LA_Wide/Sticks_over_the_2.webp","category":"00_LA_Wide","mtime":1772178702092},{"src":"/assets/photos/00_LA_Wide/Sunset_over_GriffithPark.webp","category":"00_LA_Wide","mtime":1772843689862},{"src":"/assets/photos/00_LA_Wide/soccer_montrose_2.webp","category":"00_LA_Wide","mtime":1772178702068},{"src":"/assets/photos/00_LA_Wide/windingpath.webp","category":"00_LA_Wide","mtime":1772846534571},{"src":"/assets/photos/03_Chico/3FE27390-19AE-45D7-AD8B-55AA822B06A3_1_105_c.webp","category":"03_Chico","mtime":1772847059243},{"src":"/assets/photos/03_Chico/89FF51EC-D951-42BB-9769-BFA27743779E_1_105_c.webp","category":"03_Chico","mtime":1772847083957},{"src":"/assets/photos/03_Chico/AC3E4631-C54D-41A5-8B2A-7196E89B8453_1_105_c.webp","category":"03_Chico","mtime":1772847066829},{"src":"/assets/photos/03_Chico/C2D7B003-F3E3-4812-9D58-12F3F4E2589B_1_201_a.webp","category":"03_Chico","mtime":1772847025553},{"src":"/assets/photos/03_Chico/D4BAE638-6BFC-4371-8AE5-22B9DA109C71_1_201_a.webp","category":"03_Chico","mtime":1772847100158},{"src":"/assets/photos/03_Chico/FA5D3245-8482-4456-906D-01F78DCD5115_1_105_c.webp","category":"03_Chico","mtime":1772846897348},{"src":"/assets/photos/05_Landscapes/01_Kauai_Waves.webp","category":"05_Landscapes","mtime":1764997266123},{"src":"/assets/photos/05_Landscapes/02_Oakland.webp","category":"05_Landscapes","mtime":1764997541377},{"src":"/assets/photos/05_Landscapes/03_Paradise.webp","category":"05_Landscapes","mtime":1764997249154},{"src":"/assets/photos/05_Landscapes/04_Kauai_Sleeping_Giant.webp","category":"05_Landscapes","mtime":1764997074368},{"src":"/assets/photos/05_Landscapes/05_Kauai_Birds.webp","category":"05_Landscapes","mtime":1764997261023},{"src":"/assets/photos/05_Landscapes/06_Bay_Bridge.webp","category":"05_Landscapes","mtime":1767918092984},{"src":"/assets/photos/05_Landscapes/07_Mammoth_Mountain.webp","category":"05_Landscapes","mtime":1767918244218},{"src":"/assets/photos/06_Newt/01_Newt.webp","category":"06_Newt","mtime":1764998025587},{"src":"/assets/photos/06_Newt/03_PowerLines.webp","category":"06_Newt","mtime":1764998041323},{"src":"/assets/photos/06_Newt/04_Trees.webp","category":"06_Newt","mtime":1764998039040},{"src":"/assets/photos/07_Chickens/1_chicken.webp","category":"07_Chickens","mtime":1764984931681},{"src":"/assets/photos/07_Chickens/4_run.webp","category":"07_Chickens","mtime":1764983725405},{"src":"/assets/photos/07_Chickens/5_chicken.webp","category":"07_Chickens","mtime":1764983725399},{"src":"/assets/photos/08_Geese/2_nene.webp","category":"08_Geese","mtime":1764996567480},{"src":"/assets/photos/08_Geese/3_nene.webp","category":"08_Geese","mtime":1764996665330},{"src":"/assets/photos/08_Geese/7_nene.webp","category":"08_Geese","mtime":1764996903423},{"src":"/assets/photos/08_Geese/8_nene.webp","category":"08_Geese","mtime":1764996942559},{"src":"/assets/photos/1_Chico_Hills_Flowers/1_purplehead_Sunset.webp","category":"1_Chico_Hills_Flowers","mtime":1772843331858},{"src":"/assets/photos/1_Chico_Hills_Flowers/3_purplehead_sillo.webp","category":"1_Chico_Hills_Flowers","mtime":1772843411568},{"src":"/assets/photos/1_Chico_Hills_Flowers/4_DSC00886.webp","category":"1_Chico_Hills_Flowers","mtime":1780327206023}];
-                if (!allPhotos || allPhotos.length === 0) return;
-                // Shuffle array
-                for (let i = allPhotos.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [allPhotos[i], allPhotos[j]] = [allPhotos[j], allPhotos[i]];
-                }
-                // Pick 6 and render
-                const grid = document.getElementById('photos-preview-grid');
-                allPhotos.slice(0, 6).forEach(photo => {
-                    const img = document.createElement('img');
-                    img.src = photo.src;
-                    img.alt = photo.category + ' photo';
-                    img.className = 'preview-photo';
-                    img.loading = 'lazy';
-                    grid.appendChild(img);
-                });
-            })();
+            if (!allPhotos || allPhotos.length === 0) return;
+            // Shuffle array
+            for (let i = allPhotos.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allPhotos[i], allPhotos[j]] = [allPhotos[j], allPhotos[i]];
+            }
+            // Pick 6 and render
+            const grid = document.getElementById('photos-preview-grid');
+            allPhotos.slice(0, 6).forEach(photo => {
+                const img = document.createElement('img');
+                img.src = photo.src;
+                img.alt = photo.category + ' photo';
+                img.className = 'preview-photo';
+                img.loading = 'lazy';
+                grid.appendChild(img);
+            });
+            }) ();
         </script>
     </section>
 
@@ -687,10 +715,10 @@
 </div>
     </section>
 
-    <footer
-    style="text-align: center; background-color: #3E6E8C; background-image: url('/assets/misc/subtleGlitter.svg'); color: white; padding: 12px 10px;">
+    <footer>
     <p style="margin: 0 0 4px 0;">© 2026 Grady Conwell</p>
 </footer>
-</body>
-</html>
 
+</body>
+
+</html>

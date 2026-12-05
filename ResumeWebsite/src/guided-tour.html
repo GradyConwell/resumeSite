@@ -5,12 +5,15 @@ layout: null
 ---
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Guided Tour - Grady Conwell</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Tour - Grady Conwell</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/styles.css">
     <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
 
@@ -19,54 +22,57 @@ layout: null
         try {
             sessionStorage.setItem('tour_active', '1');
             document.documentElement.classList.add('in-tour');
-        } catch (e) {}
+        } catch (e) { }
     </script>
 
     {% include "analytics.html" %}
 </head>
+
 <body class="tour-page-body">
     {% include "navbar.html" %}
 
     <main class="content-container tour-container">
         <header class="tour-header">
-            <h1 class="tour-title">A Guided Tour</h1>
-            <p class="tour-intro">
-                A curated directory of my projects and work, organized for quick navigation.
-            </p>
+            <h1 class="tour-title">Tour</h1>
         </header>
 
         <!-- Interactive Directory with Dropdowns -->
         <section class="tour-section">
             <div class="directory-accordions">
-                <!-- Dropdown: Production -->
                 <details class="directory-group" open>
                     <summary class="directory-group-summary">
-                        <span class="group-title">Production</span>
-                        <span class="group-count">2 Projects</span>
+                        <span class="group-title">Highlights</span>
                     </summary>
                     <div class="directory-list">
+                        <a href="/projects/slac/" class="directory-item">
+                            <div class="item-main">
+                                <span class="item-title">Microjet Research</span>
+                                <span class="item-pitch">CSUC Capstone Project</span>
+                            </div>
+                            <span class="item-meta">2026</span>
+                        </a>
                         <a href="/projects/copper/" class="directory-item">
                             <div class="item-main">
                                 <span class="item-title">Hardware Engineering at Copper</span>
-                                <span class="item-pitch">16 continuous months of production mechanical engineering.</span>
+                                <span class="item-pitch">16 continuous months of production mechanical
+                                    engineering.</span>
                             </div>
                             <span class="item-meta">2024–2025</span>
                         </a>
                         <a href="/projects/pencils/" class="directory-item">
                             <div class="item-main">
                                 <span class="item-title">Pencil Replacement Parts</span>
-                                <span class="item-pitch">100% positive customer feedback with over 900 precision replacement parts sold.</span>
+                                <span class="item-pitch">100% positive customer feedback with over 900 precision
+                                    replacement parts sold.</span>
                             </div>
                             <span class="item-meta">2023–Present</span>
                         </a>
                     </div>
                 </details>
 
-                <!-- Dropdown: Machines -->
                 <details class="directory-group" open>
                     <summary class="directory-group-summary">
                         <span class="group-title">Machines</span>
-                        <span class="group-count">3 Projects</span>
                     </summary>
                     <div class="directory-list">
                         <a href="/projects/lathe/" class="directory-item">
@@ -79,7 +85,8 @@ layout: null
                         <a href="/projects/router/" class="directory-item">
                             <div class="item-main">
                                 <span class="item-title">Benchtop CNC Router</span>
-                                <span class="item-pitch">Simple and inexpensive CNC machine for routing aluminum plate</span>
+                                <span class="item-pitch">Simple and inexpensive CNC machine for routing aluminum
+                                    plate</span>
                             </div>
                             <span class="item-meta">2021–2022</span>
                         </a>
@@ -93,11 +100,9 @@ layout: null
                     </div>
                 </details>
 
-                <!-- Dropdown: Stationery -->
                 <details class="directory-group">
                     <summary class="directory-group-summary">
                         <span class="group-title">Stationery</span>
-                        <span class="group-count">3 Projects</span>
                     </summary>
                     <div class="directory-list">
                         <a href="/projects/fp2/" class="directory-item">
@@ -110,27 +115,34 @@ layout: null
                         <a href="/projects/graphpen/" class="directory-item">
                             <div class="item-main">
                                 <span class="item-title">Graphgear Derived Pen</span>
-                                <span class="item-pitch">One-off prototype pen built around my production Graphgear 1000 bodies.</span>
+                                <span class="item-pitch">One-off prototype pen built around my production Graphgear 1000
+                                    bodies.</span>
                             </div>
                             <span class="item-meta">2025</span>
                         </a>
                         <a href="/projects/2023_proto_pen/" class="directory-item">
                             <div class="item-main">
                                 <span class="item-title">First Pen (2023)</span>
-                                <span class="item-pitch">A simple gel pen, designed and machined as a gift for a friend.</span>
+                                <span class="item-pitch">A simple gel pen, designed and machined as a gift for a
+                                    friend.</span>
                             </div>
                             <span class="item-meta">2023</span>
                         </a>
                     </div>
                 </details>
 
-                <!-- Dropdown: Mechatronics -->
                 <details class="directory-group">
                     <summary class="directory-group-summary">
-                        <span class="group-title">Mechatronics</span>
-                        <span class="group-count">4 Projects</span>
+                        <span class="group-title">Miscellaneous</span>
                     </summary>
                     <div class="directory-list">
+                        <a href="/projects/jetCar/" class="directory-item">
+                            <div class="item-main">
+                                <span class="item-title">Jet Car</span>
+                                <span class="item-pitch">Class Project @ CSUC</span>
+                            </div>
+                            <span class="item-meta">2026</span>
+                        </a>
                         <a href="/projects/anklebiter/" class="directory-item">
                             <div class="item-main">
                                 <span class="item-title">AnkleBiter (2023)</span>
@@ -148,7 +160,8 @@ layout: null
                         <a href="/projects/calculator/" class="directory-item">
                             <div class="item-main">
                                 <span class="item-title">Unnamed Desktop Calculator</span>
-                                <span class="item-pitch">Bringing the power of Python to a familiar calculator interface.</span>
+                                <span class="item-pitch">Bringing the power of Python to a familiar calculator
+                                    interface.</span>
                             </div>
                             <span class="item-meta">2024</span>
                         </a>
@@ -164,14 +177,12 @@ layout: null
             </div>
         </section>
 
-        <!-- Direct Contact Section -->
-        <section class="tour-section tour-contact-box">
-            <h2>Get in Touch</h2>
-            <p>Interested in discussing my research interests, hardware experience, or lab opportunities? Connect with me directly:</p>
-            <button type="button" class="contact-trigger-btn">Contact me →</button>
-        </section>
+        <div class="tour-contact">
+            <button type="button" class="contact-trigger-btn">Contact me</button>
+        </div>
     </main>
 
     {% include "footer.html" %}
 </body>
+
 </html>

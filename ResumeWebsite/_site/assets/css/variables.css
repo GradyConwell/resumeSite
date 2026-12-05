@@ -1,36 +1,38 @@
 :root {
-    /* Pantone Palette Tokens */
-    --color-paper: #EDE3D2;        /* Antique White (Pantone 11-0105 TCX) */
-    --color-surface: #F5F3EC;      /* Stalactite (Pantone 11-4101 TCX) */
-    --color-ink: #323438;          /* Charcoal Art (Pantone 19-3916 TCX) */
-    --color-ink-warm: #58423F;     /* French Roast (Pantone 19-1012 TCX) */
-    
-    --color-accent-teal: #006175;  /* Ocean Depths (Pantone 19-4535 TCX) */
-    --color-accent-red: #7D2027;   /* Red Dahlia (Pantone 19-1555 TCX) */
-    --color-accent-warm: #C37C54;  /* Caramel (Pantone 16-1439 TCX) */
+    /* ── Palette: four colors, nothing else ──────────────────────────── */
+    --color-paper: #EDECE8;        /* Near-white warm grey - page */
+    --color-surface: #FAFAF8;      /* Near-white - cards */
+    --color-ink: #323438;          /* Charcoal Art (Pantone 19-3916 TCX) - all text */
+    --color-barberry: #BF1945;     /* Barberry (Pantone 18-1760 TCX) - logo + accent */
 
-    --color-fig-lime: #9A9738;     /* Golden Lime (Pantone 16-0543 TCX) */
-    --color-fig-blue: #09577B;     /* Blue Sapphire (Pantone 18-4231 TCX) */
-    --color-fig-scarlet: #9D202F;  /* Scarlet Sage (Pantone 19-1559 TCX) */
-    --color-fig-freesia: #F3C12C;  /* Freesia (Pantone 14-0852 TCX) */
+    /* ── Derived (tints of the palette, not new colors) ─────────────── */
+    --color-ink-muted: color-mix(in srgb, var(--color-ink) 75%, transparent);
+    --color-line: color-mix(in srgb, var(--color-ink) 12%, transparent);
+    --color-ink-wash: color-mix(in srgb, var(--color-ink) 6%, transparent);
+    --color-barberry-deep: color-mix(in srgb, var(--color-barberry) 82%, var(--color-ink));
+    --color-barberry-wash: color-mix(in srgb, var(--color-barberry) 10%, transparent);
 
-    /* Semantic Roles */
+    --shadow-card: 0 4px 16px color-mix(in srgb, var(--color-ink) 9%, transparent);
+    --shadow-raised: 0 12px 24px color-mix(in srgb, var(--color-ink) 16%, transparent);
+    --shadow-overlay: 0 16px 40px color-mix(in srgb, var(--color-ink) 25%, transparent);
+
+    /* ── Semantic roles ─────────────────────────────────────────────── */
     --color-base: var(--color-paper);
     --color-primary: var(--color-surface);
-    --color-accent: var(--color-accent-teal);
     --color-text: var(--color-ink);
-    --color-text-light: #4A4D52;
-    --color-border: rgba(50, 52, 56, 0.12);
-    --color-hover: #004B5C;
-    --color-cta: var(--color-accent-red);
+    --color-text-light: var(--color-ink-muted);
+    --color-border: var(--color-line);
+    --color-accent: var(--color-barberry);
+    --color-hover: var(--color-barberry-deep);
+    --color-cta: var(--color-barberry);
 
     --dynamic-padding: clamp(0.5rem, 5vw, 4rem);
-    
+
     --card-padding-vertical-desktop: 1.25rem;
     --card-padding-horizontal-desktop: 2rem;
     --card-padding-vertical-mobile: 1rem;
     --card-padding-horizontal-mobile: 1.25rem;
-    
+
     --font-serif: 'Fraunces', Georgia, serif;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
